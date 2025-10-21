@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ZeinDigital — Portal Brand & Layanan</title>
+  <meta name="description" content="Portal resmi ZeinDigital: brand, layanan, portofolio, dan kontak Muhammad Rizky Zainul 'Alim. Bot WhatsApp, produk digital, otomasi, dan kursus." />
+  <meta name="theme-color" content="#0b0b12" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    /* ===============================
+       ZEINDIGITAL ONE-FILE STARTER
+       Mobile-first • Dark/Light • A11y
+       =============================== */
+
+    :root{
+      --bg: #0b0b12;           /* dark */
+      --bg-elev: #12121b;
+      --text: #e7e9ee;
+      --muted: #a7aec0;
+      --card: rgba(255,255,255,.06);
+      --stroke: rgba(255,255,255,.08);
+      --brand: #7c5cff;        /* primary */
+      --brand-2:#4cc9f0;       /* accent */
+      --ok: #22c55e;
+      --danger: #ef4444;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    html[data-theme="light"]{
+      --bg:#f7f8fb;            /* light */
+      --bg-elev:#ffffff;
+      --text:#11131a;
+      --muted:#4b5563;
+      --card: rgba(17,19,26,.04);
+      --stroke: rgba(17,19,26,.08);
+      --shadow: 0 10px 26px rgba(3,7,18,.08);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--text); background: radial-gradient(1200px 800px at 70% -10%, rgba(124,92,255,.15), transparent 60%),
+                         radial-gradient(1000px 600px at -10% 10%, rgba(76,201,240,.11), transparent 60%),
+                         var(--bg);
+      -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+      scroll-behavior: smooth;
+    }
+
+    /* Container */
+    .container{ width:min(1120px, 100% - 24px); margin-inline:auto; }
+
+    /* Top Nav (desktop & tablets) */
+    .topbar{ position:sticky; top:0; z-index:50; background: color-mix(in oklab, var(--bg) 90%, transparent); backdrop-filter:saturate(140%) blur(10px); border-bottom:1px solid var(--stroke); }
+    .topbar .wrap{ display:flex; align-items:center; justify-content:space-between; padding:12px 4px; }
+    .logo{ display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.3px; }
+    .logo-badge{ width:36px; height:36px; border-radius:12px; background:linear-gradient(130deg, var(--brand), var(--brand-2)); box-shadow:var(--shadow); display:grid; place-items:center; font-weight:800; }
+    .nav{ display:flex; gap:10px; }
+    .nav a{ text-decoration:none; color:var(--text); font-weight:600; padding:8px 12px; border-radius:12px; opacity:.9; }
+    .nav a:hover{ background:var(--card); }
+
+    .btn, button{ -webkit-tap-highlight-color:transparent; }
+    .btn{ display:inline-flex; align-items:center; gap:10px; padding:12px 16px; border-radius:14px; border:1px solid var(--stroke); background:linear-gradient(180deg, color-mix(in oklab, var(--bg-elev) 96%, transparent), color-mix(in oklab, var(--bg-elev) 92%, transparent)); color:var(--text); font-weight:700; text-decoration:none; box-shadow:var(--shadow); }
+    .btn.primary{ background:linear-gradient(135deg, var(--brand), var(--brand-2)); border-color:transparent; color:white; }
+    .btn.ghost{ background:transparent; box-shadow:none; }
+
+    /* Hero */
+    .hero{ position:relative; padding:32px 0 20px; }
+    .hero-inner{ display:grid; grid-template-columns: 1fr; gap:24px; align-items:center; }
+    .tag{ display:inline-flex; align-items:center; gap:8px; background:var(--card); border:1px solid var(--stroke); color:var(--muted); padding:6px 10px; border-radius:999px; font-weight:700; font-size:12px; letter-spacing:.3px; }
+    h1{ font-size:clamp(28px, 5vw, 54px); line-height:1.05; margin:8px 0 10px; }
+    .lead{ font-size:clamp(14px, 2.7vw, 18px); color:var(--muted); }
+    .hero-cta{ margin-top:16px; display:flex; gap:10px; flex-wrap:wrap; }
+
+    .avatar{ width:108px; height:108px; border-radius:26px; padding:3px; background:linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow:var(--shadow); }
+    .avatar img{ width:100%; height:100%; object-fit:cover; border-radius:22px; display:block; }
+
+    /* Section */
+    section{ padding:24px 0; }
+    .section-title{ display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+    .section-title h2{ margin:0; font-size:20px; }
+    .muted{ color:var(--muted); font-size:14px; }
+
+    /* Cards */
+    .grid{ display:grid; grid-template-columns:repeat(12, 1fr); gap:12px; }
+    .card{ grid-column: span 12; background:var(--card); border:1px solid var(--stroke); border-radius:18px; padding:14px; position:relative; overflow:hidden; transition:transform .25s ease, box-shadow .25s ease; }
+    .card:hover{ transform: translateY(-3px); box-shadow: 0 20px 40px color-mix(in oklab, var(--brand) 24%, transparent); }
+    .card .title{ font-weight:800; display:flex; align-items:center; gap:10px; }
+    .card .desc{ color:var(--muted); margin-top:8px; }
+    .chip{ font-weight:700; font-size:11px; letter-spacing:.2px; padding:6px 8px; border-radius:999px; background:color-mix(in oklab, var(--brand) 18%, transparent); border:1px solid var(--stroke); }
+    .link-btn{ margin-top:12px; display:inline-flex; align-items:center; gap:10px; font-weight:700; text-decoration:none; color:inherit; padding:10px 12px; border-radius:12px; background:linear-gradient(180deg, color-mix(in oklab, var(--bg-elev) 96%, transparent), transparent); border:1px solid var(--stroke); }
+
+    /* Services quick list */
+    .service-list{ display:grid; grid-template-columns: repeat(12, 1fr); gap:12px; }
+    .service{ grid-column: span 12; padding:14px; border-radius:16px; border:1px dashed var(--stroke); background: color-mix(in oklab, var(--card) 70%, transparent); }
+    .service strong{ display:block; }
+
+    /* Contact */
+    .contact{ display:grid; grid-template-columns:repeat(12, 1fr); gap:12px; }
+    .contact .card{ grid-column: span 12; }
+
+    /* Footer */
+    footer{ padding:40px 0 100px; color:var(--muted); font-size:13px; }
+
+    /* Mobile bottom bar */
+    .mobilebar{ position:fixed; left:0; right:0; bottom:0; z-index:60; backdrop-filter: blur(10px) saturate(160%); background: color-mix(in oklab, var(--bg) 92%, transparent); border-top:1px solid var(--stroke); box-shadow:0 -10px 30px rgba(0,0,0,.25); padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+    .mobilebar .tabs{ display:grid; grid-template-columns: repeat(4, 1fr); gap:4px; padding:6px 12px; }
+    .tab{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; padding:10px 6px; border-radius:12px; text-decoration:none; color:var(--muted); font-weight:700; font-size:11px; }
+    .tab svg{ width:22px; height:22px; opacity:.95; }
+    .tab.active{ color:var(--text); background:var(--card); border:1px solid var(--stroke); }
+
+    /* Responsive */
+    @media (min-width:700px){
+      .hero-inner{ grid-template-columns: .9fr 1.1fr; }
+      .card{ grid-column: span 6; }
+      .service{ grid-column: span 6; }
+      .contact .card{ grid-column: span 6; }
+      .mobilebar{ display:none; }
+      footer{ padding-bottom: 40px; }
+    }
+
+    @media (min-width:1024px){
+      .card{ grid-column: span 4; }
+    }
+
+    /* Animated blobs (subtle) */
+    .backdrop-blobs{ position:absolute; inset:0; pointer-events:none; z-index:-1; overflow:hidden; }
+    .blob{ position:absolute; width:380px; height:380px; border-radius:50%; filter: blur(60px); opacity:.45; animation: float 16s ease-in-out infinite; }
+    .blob.one{ left:-80px; top:-120px; background: radial-gradient(circle at 30% 30%, var(--brand), transparent 60%); }
+    .blob.two{ right:-120px; top:-140px; background: radial-gradient(circle at 60% 40%, var(--brand-2), transparent 60%); animation-delay:-7s; }
+    @keyframes float{ 0%,100%{ transform: translateY(0) } 50%{ transform: translateY(20px) } }
+
+    /* Reveal on scroll */
+    .reveal{ opacity:0; transform: translateY(14px); filter: saturate(60%); }
+    .reveal.show{ opacity:1; transform:none; filter:none; transition: opacity .6s ease, transform .6s ease, filter .8s ease; }
+
+    /* Reduce motion for accessibility */
+    @media (prefers-reduced-motion: reduce){
+      .blob{ display:none; }
+      .card:hover{ transform:none; }
+      .reveal{ opacity:1; transform:none; filter:none; }
+      .mobilebar{ box-shadow:none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container wrap">
+      <div class="logo">
+        <span class="logo-badge" aria-hidden="true">ZD</span>
+        <span>Zein<span style="opacity:.7">Digital</span></span>
+      </div>
+      <nav class="nav">
+        <a href="#home">Home</a>
+        <a href="#brands">Brands</a>
+        <a href="#services">Layanan</a>
+        <a href="#contact">Kontak</a>
+        <a id="themeBtn" class="btn ghost" href="#" aria-label="Ganti tema">
+          <span id="themeIcon">🌙</span>
+          <span class="hide-sm">Tema</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home" class="hero">
+    <div class="backdrop-blobs" aria-hidden="true">
+      <span class="blob one"></span>
+      <span class="blob two"></span>
+    </div>
+    <div class="container hero-inner">
+      <div>
+        <span class="tag">🚀 ZEINDIGITAL • Ekosistem Produk & Otomasi</span>
+        <h1 class="reveal">Bangun & scale <span style="background:linear-gradient(135deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent">bisnis digital</span> kamu dengan bot, produk, dan layanan modern.</h1>
+        <p class="lead reveal" style="max-width:60ch">Saya <strong>Muhammad Rizky Zainul 'Alim</strong> — membangun <em>automation</em> berbasis WhatsApp, panel produk digital, dashboard saham, dan solusi web ringan & cepat.</p>
+        <div class="hero-cta reveal">
+          <a class="btn primary" href="#brands">Lihat Brand & Produk</a>
+          <a class="btn" href="#services">Jasa & Paket</a>
+          <a class="btn ghost" href="#contact">Hubungi Saya</a>
+        </div>
+      </div>
+      <div class="reveal" style="justify-self:center">
+        <div class="avatar" title="Ganti src gambar di tag <img> di bawah ini">
+          <!-- Ganti src dengan foto kamu -->
+          <img src="me.jpg" alt="Foto Muhammad Rizky Zainul 'Alim" />
+        </div>
+        <p class="muted" style="margin-top:10px;text-align:center">Bisa diganti dengan file <code>me.jpg</code> di root repo.</p>
+      </div>
+    </div>
+  </main>
+
+  <section id="brands">
+    <div class="container">
+      <div class="section-title">
+        <h2>Brand & Produk</h2>
+        <span class="muted">Semua proyek dalam satu portal</span>
+      </div>
+      <div id="brandGrid" class="grid"></div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <div class="section-title">
+        <h2>Layanan & Paket</h2>
+        <span class="muted">Fokus hasil, harga transparan</span>
+      </div>
+      <div class="service-list" id="serviceList"></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="section-title">
+        <h2>Kontak</h2>
+        <span class="muted">Respon cepat via WhatsApp</span>
+      </div>
+      <div class="contact">
+        <div class="card reveal">
+          <div class="title">💬 WhatsApp</div>
+          <p class="desc">Chat langsung untuk konsultasi & pemesanan.</p>
+          <a class="link-btn" href="https://wa.me/6280000000000" target="_blank" rel="noopener">Buka WhatsApp</a>
+        </div>
+        <div class="card reveal">
+          <div class="title">📧 Email</div>
+          <p class="desc">Kirim brief project ke email.</p>
+          <a class="link-btn" href="mailto:hi@zeindigital.com">hi@zeindigital.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="container">
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between">
+      <span>© <span id="year"></span> ZeinDigital. Dibuat dengan ❤️ dan kopi.</span>
+      <div style="display:flex;gap:8px;align-items:center">
+        <a class="chip" href="#home">Ke atas ↑</a>
+        <a class="chip" href="https://zaindevv.my.id" target="_blank" rel="noopener">Portofolio Dev</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile bottom nav (mirip tampilan yang kamu lampirkan) -->
+  <nav class="mobilebar" aria-label="Navigasi bawah">
+    <div class="tabs">
+      <a class="tab active" data-target="#home" href="#home" aria-label="Beranda">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M9 22V12h6v10"/></svg>
+        <span>Beranda</span>
+      </a>
+      <a class="tab" data-target="#brands" href="#brands" aria-label="Brands">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span>Brands</span>
+      </a>
+      <a class="tab" data-target="#contact" href="#contact" aria-label="Chat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a4 4 0 0 1-4 4H7l-4 4V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></svg>
+        <span>Chat</span>
+      </a>
+      <a class="tab" data-target="#services" href="#services" aria-label="Profil">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Profil</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    // ===== Theme handling =====
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const saved = localStorage.getItem('zd-theme');
+    const applied = saved ? saved : (prefersDark ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', applied);
+    const themeBtn = document.getElementById('themeBtn');
+    const themeIcon = document.getElementById('themeIcon');
+    const setIcon = () => themeIcon.textContent = (document.documentElement.getAttribute('data-theme') === 'dark') ? '🌙' : '☀️';
+    setIcon();
+    themeBtn.addEventListener('click', (e)=>{ e.preventDefault(); const cur = document.documentElement.getAttribute('data-theme'); const next = cur === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', next); localStorage.setItem('zd-theme', next); setIcon(); });
+
+    // ===== Data (edit link/URL sesuai brand kamu) =====
+    const BRANDS = [
+      { name:'ZainStore', tag:'Produk Digital', desc:'Pulsa, kuota, voucher game, token PLN & layanan digital 24/7.', url:'https://zain-storee.cjdw.tech', emoji:'🛒' },
+      { name:'ZainBot', tag:'Automation', desc:'Pembuatan bot WhatsApp custom + integrasi pembayaran & panel.', url:'#', emoji:'🤖' },
+      { name:'ZainPay', tag:'Pembayaran', desc:'Gateway QRIS/transfer otomatis dengan laporan real‑time.', url:'#', emoji:'💳' },
+      { name:'ZainScreener', tag:'Saham', desc:'Screener & dashboard analisa saham untuk trader Indonesia.', url:'#', emoji:'📈' },
+      { name:'ZainLearn', tag:'Kelas', desc:'Kelas online: AI untuk bisnis, WhatsApp bot, & tafsir digital.', url:'#', emoji:'🎓' },
+      { name:'Custom Project', tag:'Client Work', desc:'Web ringan, panel admin, automasi n8n/Zapier sesuai kebutuhan.', url:'#', emoji:'🧩' }
+    ];
+
+    const SERVICES = [
+      { name:'Paket Bot WA Basic', desc:'Auto‑reply, katalog produk, pembayaran manual. 5 hari pengerjaan.', price:'Rp500rb+' },
+      { name:'Paket Bot WA Pro', desc:'Integrasi panel (Digiflazz/khfy), auto‑payment + laporan.', price:'Rp1,5jt+' },
+      { name:'Otomasi n8n/Zapier', desc:'Workflow otomatis: invoice, sheet, broadcast, hingga integrasi API.', price:'Rp250rb / workflow' },
+      { name:'Landing Page / Microsite', desc:'Satu halaman cepat, SEO dasar, siap deploy ke Vercel.', price:'Rp450rb+' },
+      { name:'Dashboard Saham', desc:'Alat internal / komunitas untuk analisa sederhana.', price:'Hubungi' },
+      { name:'Maintenance VPS & Deploy', desc:'Optimasi & monitoring ringan untuk bot/website.', price:'Rp150rb/bulan' }
+    ];
+
+    // Render Brands
+    const brandGrid = document.getElementById('brandGrid');
+    const brandFrag = document.createDocumentFragment();
+    BRANDS.forEach((b,i)=>{
+      const el = document.createElement('a');
+      el.className = 'card reveal';
+      el.href = b.url; el.target = b.url.startsWith('#') ? '_self' : '_blank'; el.rel = 'noopener';
+      el.innerHTML = `
+        <div class="title">${b.emoji} ${b.name} <span class="chip" style="margin-left:auto">${b.tag}</span></div>
+        <div class="desc">${b.desc}</div>
+        <span class="link-btn">Kunjungi →</span>
+      `;
+      brandFrag.appendChild(el);
+    });
+    brandGrid.appendChild(brandFrag);
+
+    // Render Services
+    const sList = document.getElementById('serviceList');
+    const sFrag = document.createDocumentFragment();
+    SERVICES.forEach(s=>{
+      const el = document.createElement('div');
+      el.className='service reveal';
+      el.innerHTML = `<strong>${s.name}</strong><span class="muted">${s.desc}</span><div style="margin-top:8px;font-weight:800">${s.price}</div>`;
+      sFrag.appendChild(el);
+    });
+    sList.appendChild(sFrag);
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Reveal on scroll
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); } });
+    }, { threshold:.15 });
+    document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+
+    // Mobile bar active state
+    const tabs = document.querySelectorAll('.mobilebar .tab');
+    const targets = Array.from(tabs).map(t=> document.querySelector(t.dataset.target));
+    const spy = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          const id = '#' + entry.target.id;
+          tabs.forEach(t=> t.classList.toggle('active', t.dataset.target===id));
+        }
+      });
+    }, { rootMargin:'-40% 0px -55% 0px', threshold: [0, .2, 1]});
+    targets.forEach(sec=> spy.observe(sec));
+
+    // Safe scroll on tab click
+    tabs.forEach(t=> t.addEventListener('click', ()=>{
+      tabs.forEach(x=> x.classList.remove('active')); t.classList.add('active');
+    }));
+  </script>
+</body>
+</html>
